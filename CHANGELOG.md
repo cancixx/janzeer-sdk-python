@@ -3,8 +3,9 @@
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.15 — 2026-12-28
 
+- **Fixed: `format_jnz(..., group=True)` dropped a leading zero.** `format_jnz("012.5", group=True)` printed `12.5 JNZ` while the ungrouped call and the other four SDKs print `012.5 JNZ`. The digits are grouped as written now (`001234.5` → `001,234.5 JNZ`). Display only; two shared vectors pin it in every SDK (#23).
 - **Fixed: a second dropped socket could start a second reconnect loop.** Both loops then re-issued every subscription on the next connect, duplicating them server-side and leaking the node's 16-subscriptions-per-socket slots. One reconnect loop runs at a time now, and `close()` cancels a pending retry instead of leaving it asleep for up to 30 s.
 
 ## 0.1.14 — 2026-12-23

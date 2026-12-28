@@ -86,7 +86,9 @@ def format_jnz(amount: AmountLike, *, decimals: int = DECIMALS, trim: bool = Tru
         neg = False  # what is left after truncation is zero: "-0 JNZ" is not an amount anyone has
     frac = frac.rstrip("0") if trim else frac.ljust(decimals, "0")
     if group:
-        whole = f"{int(whole):,}"
+        # group the digits as written: int() would drop a leading zero ("012.5" → "12.5") and the grouped text
+        # would differ from the ungrouped one and from the other SDKs (issue #23)
+        whole = ",".join(whole[max(0, i - 3):i] for i in reversed(range(len(whole), 0, -3)))
     out = f"{'-' if neg else ''}{whole}{'.' + frac if frac else ''}"
     return f"{out} {TICKER}" if ticker else out
 
